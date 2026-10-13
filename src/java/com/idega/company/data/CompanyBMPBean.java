@@ -11,6 +11,7 @@ import java.rmi.RemoteException;
 import java.sql.Date;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.UUID;
 import java.util.logging.Level;
 
 import javax.ejb.CreateException;
@@ -544,10 +545,9 @@ public class CompanyBMPBean extends GenericEntity implements Company, GeneralCom
 	@Override
 	public void store() throws IDOStoreException {
 		getGeneralGroup().store();
-		/*User ceo = getCEO();
-		if(ceo != null) {
-			ceo.store();
-		}*/
+		if (StringUtil.isEmpty(getUniqueId())) {
+			setUniqueId(UUID.randomUUID().toString());
+		}
 		super.store();
 	}
 
