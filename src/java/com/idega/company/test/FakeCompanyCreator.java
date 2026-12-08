@@ -89,7 +89,7 @@ import javax.ejb.CreateException;
 
 import org.apache.commons.lang.RandomStringUtils;
 import org.apache.commons.lang.math.RandomUtils;
-import org.hsqldb.lib.StringUtil;
+import com.idega.util.StringUtil;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
